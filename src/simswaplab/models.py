@@ -1,7 +1,7 @@
 """Typed data models used by the local simulation."""
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 from uuid import uuid4
 
@@ -18,6 +18,8 @@ class EventType(StrEnum):
     OTP_ISSUED = "otp_issued"
     OTP_VERIFIED = "otp_verified"
     OTP_FAILED = "otp_failed"
+    OTP_EXPIRED = "otp_expired"
+    OTP_LOCKED = "otp_locked"
     SESSION_CREATED = "session_created"
     DEVICE_CHANGED = "device_changed"
 
@@ -44,5 +46,5 @@ class LabEvent:
     event_type: EventType
     subscriber_id: str
     details: str
-    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = field(default_factory=lambda: datetime.now(UTC))
     event_id: str = field(default_factory=lambda: str(uuid4()))
