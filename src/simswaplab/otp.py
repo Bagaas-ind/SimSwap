@@ -8,7 +8,7 @@ import secrets
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from enum import StrEnum
-from typing import Callable
+from collections.abc import Callable
 from uuid import uuid4
 
 from simswaplab.models import EventType, LabEvent
