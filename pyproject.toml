@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "simswaplab"
+version = "0.1.0"
+description = "A local-only SIM swap and account security simulation lab."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Bagaas-ind" }]
+dependencies = [
+  "typer>=0.15,<1.0",
+  "rich>=13.9,<15.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9.0", "pytest-cov>=6.0,<7.0", "ruff>=0.9,<1.0"]
+
+[project.scripts]
+simswap = "simswaplab.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/simswaplab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
