@@ -18,10 +18,15 @@ class LocalSimSwapLab:
         policy: VerificationPolicy,
         identity_check_passed: bool,
     ) -> bool:
-        if not replacement_sim_id.strip():
+        if not isinstance(replacement_sim_id, str) or not replacement_sim_id.strip():
             raise ValueError("Replacement SIM identifier cannot be empty.")
+        replacement_sim_id = replacement_sim_id.strip()
         if replacement_sim_id == self.subscriber.active_sim_id:
             raise ValueError("Replacement SIM must differ from the active SIM.")
+        if not isinstance(policy, VerificationPolicy):
+            raise ValueError("Verification policy must be a supported VerificationPolicy.")
+        if not isinstance(identity_check_passed, bool):
+            raise ValueError("Identity check result must be a boolean.")
 
         self.events.append(
             LabEvent(
