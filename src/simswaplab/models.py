@@ -1,5 +1,6 @@
 """Typed data models used by the local simulation."""
 
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import StrEnum
@@ -31,12 +32,19 @@ class Subscriber:
     identity_verified: bool = False
 
     def __post_init__(self) -> None:
-        if not self.subscriber_id.strip() or not self.display_name.strip():
-            raise ValueError("Subscriber ID and display name are required.")
-        if not self.phone_number.startswith("+000"):
-            raise ValueError("Only synthetic +000 phone numbers are allowed.")
-        if not self.active_sim_id.strip():
-            raise ValueError("An active SIM identifier is required.")
+        for field_name, value in (
+            ("subscriber_id", self.subscriber_id),
+            ("display_name", self.display_name),
+            ("active_sim_id", self.active_sim_id),
+        ):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{field_name.replace('_', ' ').title()} is required.")
+
+        if not isinstance(self.phone_number, str) or not re.fullmatch(r"\\+000\\d{8,12}", self.phone_number):
+            raise ValueError("Only well-formed synthetic +000 phone numbers are allowed.")
+
+        if not isinstance(self.identity_verified, bool):
+            raise ValueError("Identity verification state must be a boolean.")
 
 
 @dataclass(frozen=True, slots=True)
