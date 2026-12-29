@@ -40,7 +40,7 @@ class Subscriber:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{field_name.replace('_', ' ').title()} is required.")
 
-        if not isinstance(self.phone_number, str) or not re.fullmatch(r"\\+000\\d{8,12}", self.phone_number):
+        if not isinstance(self.phone_number, str) or not re.fullmatch(r"\+000\d{8,12}", self.phone_number):
             raise ValueError("Only well-formed synthetic +000 phone numbers are allowed.")
 
         if not isinstance(self.identity_verified, bool):
