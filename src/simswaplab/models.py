@@ -54,3 +54,15 @@ class LabEvent:
     details: str
     timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     event_id: str = field(default_factory=lambda: str(uuid4()))
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.event_type, EventType):
+            raise ValueError("Event type must be a supported EventType.")
+        if not isinstance(self.subscriber_id, str) or not self.subscriber_id.strip():
+            raise ValueError("Event subscriber identifier is required.")
+        if not isinstance(self.details, str) or not self.details.strip():
+            raise ValueError("Event details are required.")
+        if not isinstance(self.timestamp, datetime) or self.timestamp.tzinfo is None:
+            raise ValueError("Event timestamp must be timezone-aware.")
+        if not isinstance(self.event_id, str) or not self.event_id.strip():
+            raise ValueError("Event identifier is required.")
