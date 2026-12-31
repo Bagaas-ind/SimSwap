@@ -1,5 +1,6 @@
 """Local-only SIM assignment simulation. No carrier or network integration exists."""
 
+import re
 from dataclasses import replace
 
 from simswaplab.models import EventType, LabEvent, Subscriber, VerificationPolicy
@@ -21,6 +22,8 @@ class LocalSimSwapLab:
         if not isinstance(replacement_sim_id, str) or not replacement_sim_id.strip():
             raise ValueError("Replacement SIM identifier cannot be empty.")
         replacement_sim_id = replacement_sim_id.strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", replacement_sim_id):
+            raise ValueError("Replacement SIM identifier contains unsupported characters or is too long.")
         if replacement_sim_id == self.subscriber.active_sim_id:
             raise ValueError("Replacement SIM must differ from the active SIM.")
         if not isinstance(policy, VerificationPolicy):
