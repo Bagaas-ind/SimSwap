@@ -23,3 +23,14 @@ The main assets are local scenario state and synthetic event records. Risks incl
 - Label dummy codes and simulated outcomes clearly.
 - Do not add network integrations that contact carriers or messaging platforms.
 - Document that passing a lab scenario is not a production security certification.
+
+## Safe lab review checklist
+
+Before accepting a new scenario, confirm that it:
+- Uses synthetic identities and non-routable demonstration values.
+- Generates and verifies OTP values entirely inside the local process.
+- Enforces expiry and attempt limits without exposing real credentials.
+- Produces deterministic, clearly labelled simulation events.
+- Has tests for rejected inputs as well as the expected successful path.
+
+A scenario must remain useful for defensive learning without sending messages, contacting carrier systems, or interacting with real accounts.
